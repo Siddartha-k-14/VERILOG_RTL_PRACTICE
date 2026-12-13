@@ -11,28 +11,36 @@ Verilog-RTL-Practice/
 ├── Day-01/
 │   ├── README.md
 │   └── VERILOG_DAY1.txt
-└── Day-02/
+├── Day-02/
+│   ├── README.md
+│   └── Verilog practice files
+├── Day-03/
+│   ├── README.md
+│   └── VERILOG_DAY3.txt
+└── Day-04/
     ├── README.md
-    ├── VERILOG_DAY2.txt
+    └── VERILOG_DAY4.txt
 ```
 
 ## Practice log
 
 - **Day 01:** Verilog fundamentals, wires, logic gates, vectors, bit selection, bitwise and reduction operators, concatenation, replication, and vector reversal.
+- **Day 02:** Module hierarchy and instantiation, arithmetic circuits, adders, adder-subtractor, procedural blocks, `if`/`case`, priority encoders, latch avoidance, operators, and procedural loops.
+- **Day 03:** Combinational logic, gate-level and dataflow modelling, Boolean expressions, comparators, ringer-or-vibrate control logic, and population count.
+- **Day 04:** Multiplexers, including 2:1 scalar and bus multiplexers, a 9:1 16-bit multiplexer, a 256:1 1-bit multiplexer, and a 256:1 4-bit multiplexer using indexed part-select.
 
-- **Day 02:** Module hierarchy and instantiation, named and positional port mapping, arithmetic circuits, 32-bit adders using 16-bit adders, full adder, carry-select adder, adder-subtractor, combinational and sequential procedural blocks, if-else and case statements, priority encoders, latch avoidance, ternary and reduction operators, vector reversal, population count, and procedural loops.
+## Tools and practice resources
 
-## Tools and learning resources
-
-- HDLBits: https://hdlbits.01xz.net/wiki/Main_Page
 - Verilog HDL
+- HDLBits
+- Text editor / HDL simulator
 
 ## Notes
 
-- The Day 01 text file contains my practice notes and solutions.
-- Day 02 contains separate Verilog files organized by concept and design exercise.
-- HDLBits exercise descriptions and website content belong to their respective owners. This repository is intended to document my own learning and work; it does not claim ownership of third-party material.
-- Separate exercises that use the same module name (such as `top_module`) should be compiled and simulated individually, unless their module names are changed.
-- Some designs depend on other modules. Compile all required module source files together when necessary.
+- The practice problems are organized by day to track learning progress.
+- Many HDLBits exercises use the module name `top_module`. Compile or simulate each exercise separately unless the modules have been renamed.
+- Check port declarations and signal types when using procedural blocks. In Verilog, signals assigned inside an `always` block should be declared as `reg`; in SystemVerilog, `logic` is commonly used.
+- For the 9:1 multiplexer, the first case item should be `4'b0000` (not `4'b000`) because `sel` is 4 bits wide.
+- Keep only one matching `endmodule` for each module when preparing a source file for simulation.
 
-More exercises, testbenches, and RTL projects will be added as I progress.
+This repository is part of my continuous learning journey in RTL design and VLSI.
