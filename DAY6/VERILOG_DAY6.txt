@@ -1,0 +1,95 @@
+KARNAUGH MAP TO CIRCUIT
+
+1.3-VARIABLE
+
+module top_module(
+    input a,
+    input b,
+    input c,
+    output out  ); 
+    assign out= a|b|c;
+
+endmodule
+
+2.4-VARIABLE_1
+
+module top_module(
+    input a,
+    input b,
+    input c,
+    input d,
+    output out  ); 
+    assign out =~b&~c|~a&~d|a&c&d|b&c&d;
+
+endmodule
+
+3.4-VARIABLE_2
+
+module top_module(
+    input a,
+    input b,
+    input c,
+    input d,
+    output out  ); 
+    assign out= a|~b&c;
+
+endmodule
+
+4.4-VARIABLE_3
+
+module top_module(
+    input a,
+    input b,
+    input c,
+    input d,
+    output out  );assign out = ( ~a & ~b & ~c & d) | (~a & ~b & ~d & c) | (~a & ~c & ~d & b) | (~a & b & d & c) | (~c & b & d & a) | (~d & b & a & c) | (~c & ~b & ~d & a) | (~b & a & d & c) ;
+
+endmodule
+
+5.MINIMUM SOP AND POS
+
+module top_module (
+    input a,
+    input b,
+    input c,
+    input d,
+    output out_sop,
+    output out_pos
+); 
+    assign out_sop= c&d | ~a & ~b &c;
+    assign out_pos= c&(~a | b) & (~b |d) ;
+
+endmodule
+
+6.KARNAUGH MAP_1
+
+module top_module (
+    input [4:1] x, 
+    output f );
+    assign f= ~x[1]&x[3]|x[2]&x[4];
+    
+
+endmodule
+
+7.KARNAUGH MAP_2
+
+module top_module (
+    input [4:1] x,
+    output f
+); 
+    assign f=~x[2]&~x[4]|~x[1]&x[3]|x[2]&x[3]&x[4];
+
+endmodule
+
+8.K-MAP IMPLEMENTED WITH A MULTIPLEXER
+
+module top_module (
+    input c,
+    input d,
+    output [3:0] mux_in
+); 
+    assign mux_in[0]=c?1'b1:d;
+    assign mux_in[1]=1'b0;
+    assign mux_in[2]=d?1'b0:1'b1;
+    assign mux_in[3]=c&d?1'b1:1'b0;
+endmodule
