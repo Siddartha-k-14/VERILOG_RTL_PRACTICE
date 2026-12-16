@@ -1,0 +1,109 @@
+1.D FLIP FLOP_1
+
+module top_module (
+    input clk,    // Clocks are used in sequential circuits
+    input d,
+    output reg q );//
+
+    // Use a clocked always block
+    //   copy d to q at every positive edge of clk
+    //   Clocked always blocks should use non-blocking assignments
+    always @(posedge clk)
+        begin
+            q<=d;
+        end
+
+endmodule
+
+2.D_FLIP FLOP_2
+
+module top_module (
+    input clk,
+    input [7:0] d,
+    output [7:0] q
+);
+    always @(posedge clk)
+        q<=d;
+
+endmodule
+
+3.D FLIP FLOP WITH SYNCHRONOUS RESET
+
+module top_module (
+    input clk,
+    input reset,            // Synchronous reset
+    input [7:0] d,
+    output [7:0] q
+);
+    always @(posedge clk)
+        begin
+            if(reset)
+                q<=0;
+            else
+                q<=d;
+        end
+        
+
+endmodule
+
+4. D FLIP FLOP WITH RESET VALUE
+
+module top_module (
+    input clk,
+    input reset,
+    input [7:0] d,
+    output [7:0] q
+);
+    always @(negedge clk)
+        begin
+            if(reset)
+                q<='h34;
+            else
+                q<=d;
+        end
+
+endmodule
+
+5.D FLIP FLOP WITH ASYNCHRONOUS RESET
+
+module top_module (
+    input clk,
+    input areset,   // active high asynchronous reset
+    input [7:0] d,
+    output [7:0] q
+);
+    always @(posedge clk or posedge areset)
+        begin
+            if(areset)
+                q<=0;
+            else
+                q<=d;
+        end
+
+endmodule
+
+6.D FLIP FLOP WITH BYTE ENABLE 
+
+module top_module (
+    input clk,
+    input resetn,
+    input [1:0] byteena,
+    input [15:0] d,
+    output [15:0] q
+);
+    always @(posedge clk)
+        begin
+            if(~resetn)
+                q<=0;
+            else begin
+                if(byteena[1])
+                    q[15:8]<=d[15:8];
+                if(byteena[0])
+                    q[7:0]<=d[7:0];
+                end
+        end
+            
+
+endmodule
+
+
