@@ -1,0 +1,79 @@
+1.D LATCH
+
+module top_module (
+    input d, 
+    input ena,
+    output q);
+    always @(*)
+        begin
+            if(ena)
+                q=d;
+        end
+
+endmodule
+
+2.DFF_1
+
+module top_module (
+    input clk,
+    input d, 
+    input ar,   // asynchronous reset
+    output q);
+    always @(posedge clk or posedge ar)
+        begin
+            if(ar)
+                q<=0;
+            else
+                q<=d;
+        end
+
+endmodule
+
+3.DFF_2
+
+module top_module (
+    input clk,
+    input d, 
+    input r,   // synchronous reset
+    output q);
+    always @(posedge clk)
+        begin
+            if(r)
+                q<=0;
+            else
+                q<=d;
+        end
+
+endmodule
+
+4.DFF+GATE
+
+module top_module (
+    input clk,
+    input in, 
+    output out);
+    wire d;
+    assign d=out^in;
+    always @(posedge clk)
+        begin
+            if(clk)
+                out=d;
+        end
+
+endmodule
+
+5.MUX AND DFF
+
+module top_module (
+	input clk,
+	input L,
+	input r_in,
+	input q_in,
+	output reg Q);
+    always @(posedge clk)
+        begin
+            Q<=L?r_in:q_in;
+        end
+
+endmodule
+
