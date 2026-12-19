@@ -1,0 +1,91 @@
+1.MUX AND DFF
+
+module top_module (
+    input clk,
+    input w, R, E, L,
+    output Q
+);
+    wire i;
+    always @(posedge clk)
+        begin
+            i=E?w:Q;
+            Q=L?R:i;
+        end
+endmodule
+
+2.DFFS AND GATES
+
+module top_module (
+    input clk,
+    input x,
+    output z
+); 
+    reg d1,d2,d3;
+    always @(posedge clk)
+        begin
+            d1<=x^d1;
+            d2<=x&~d2;
+            d3<=x|~d3;
+            
+        end
+          assign z=~(d1|d2|d3); 
+            
+
+endmodule
+
+3.CIRCUIT WITH TRUTH TABLE (J K FLIPFLOP)
+
+module top_module (
+    input clk,
+    input j,
+    input k,
+    output Q); 
+    always @(posedge clk)
+        begin
+            case({j,k})
+                2'b00:
+                    Q<=Q;
+                2'b01:
+                    Q<=0;
+                2'b10:
+                    Q<=1;
+                2'b11:
+                    Q<=~Q;
+            endcase
+        end
+
+endmodule
+
+4.DETECT AN EDGE
+
+module top_module (
+    input clk,
+    input [7:0] in,
+    output [7:0] pedge
+);
+   
+    reg [7:0] in_prev;
+
+    always @(posedge clk) begin
+        in_prev <= in;
+        pedge <= in & ~in_prev;
+    end
+
+endmodule
+
+5.DETECT BOTH EDGE
+
+module top_module (
+    input clk,
+    input [7:0] in,
+    output [7:0] anyedge
+);
+     reg [7:0] in_prev;
+
+    always @(posedge clk) begin
+        in_prev <= in;
+        anyedge <= in ^ in_prev;
+    end
+
+
+endmodule
